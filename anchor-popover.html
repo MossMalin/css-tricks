@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anchor Popover Demo</title>
+  
+  <style>
+
+
+
+    .my-button {
+      anchor-name: --my-button;
+      background-color: #007BFF;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .my-div {
+      position: absolute;
+      position-anchor: --my-button;
+      position-area: bottom span-right;
+      border: none;
+
+      width: 200px;
+      height: 100px;
+    }
+
+  </style>
+</head>
+
+<body>
+  <button class="my-button" popovertarget="my-div" aria-haspopup="dialog" aria-controls="my-div">Click Me</button>
+  <div class="my-div" id="my-div" popover role="dialog" aria-label="Popover details">This is a div positioned with position-anchor relative to the button.</div>
+
+
+    
+</body>
+
+</html>

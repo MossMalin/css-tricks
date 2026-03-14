@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Demo Index</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #e6fffa, var(--bg) 45%);
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(900px, 92vw);
+      margin: 2.5rem auto;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.8rem;
+      background: var(--panel);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    }
+
+    .intro {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+    }
+
+    .demo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .demo-item {
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 0.85rem 1rem;
+      background: #fcfcfd;
+    }
+
+    .demo-item a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    .demo-item p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 0.9rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #115e59;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>CSS Demo Index</h1>
+    <p class="intro">This page links to every HTML demo in this repository, with a short explanation of what each example showcases.</p>
+
+    <ul class="demo-list">
+      <li class="demo-item">
+        <a href="accordion.html">Accordion using grid template and transition</a>
+        <p>An accessible accordion panel that toggles open and closed using grid template for successful transition, with ARIA state updates.</p>
+      </li>
+      <li class="demo-item">
+        <a href="anchor-popover.html">Popover using position-anchor</a>
+        <p>A popover positioned with CSS anchor positioning relative to a trigger button.</p>
+      </li>
+      <li class="demo-item">
+        <a href="clip-path-image.html">Clip-path image</a>
+        <p>An image clipped into a triangular shape using the CSS clip-path property.</p>
+      </li>
+      <li class="demo-item">
+        <a href="columns.html">Responsive columns</a>
+        <p>A responsive multi-column image gallery that fetches and displays Pokemon artwork.</p>
+      </li>
+      <li class="demo-item">
+        <a href="current-color.html">Current color</a>
+        <p>A demonstration of currentColor and color-driven styling applied to borders, background, and SVG.</p>
+      </li>
+      <li class="demo-item">
+        <a href="has-not-selectors.html">Has and Not selectors</a>
+        <p>Card styling examples using modern selectors such as :has() and :not() with dynamic color input.</p>
+      </li>
+      <li class="demo-item">
+        <a href="icon-shadow.html">Icon shadow</a>
+        <p>A simple icon example using CSS drop-shadow for visual depth.</p>
+      </li>
+      <li class="demo-item">
+        <a href="position-absolute-center.html">Position absolute center</a>
+        <p>A centered content panel built with absolute positioning and inset auto-centering.</p>
+      </li>
+    </ul>
+
+    <p class="tag">8 demos listed</p>
+  </main>
+</body>
+
+</html>

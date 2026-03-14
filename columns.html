@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokemon Columns</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const imagesContainer = document.getElementById("images");
+      const status = document.getElementById("status");
+
+      if (!imagesContainer) {
+        return;
+      }
+
+      try {
+        if (status) {
+          status.textContent = "Loading Pokemon images...";
+        }
+        const listResponse = await fetch("https://pokeapi.co/api/v2/pokemon?limit=24");
+        const listData = await listResponse.json();
+
+        const pokemonRequests = listData.results.map((pokemon) => fetch(pokemon.url).then((response) => response.json()));
+        const pokemonList = await Promise.all(pokemonRequests);
+
+        pokemonList.forEach((pokemon) => {
+          const imageUrl = pokemon.sprites.other["official-artwork"].front_default || pokemon.sprites.front_default;
+
+          if (!imageUrl) {
+            return;
+          }
+
+          const item = document.createElement("li");
+          const image = document.createElement("img");
+          image.src = imageUrl;
+          image.alt = `Artwork of ${pokemon.name}`;
+          image.loading = "lazy";
+          item.appendChild(image);
+          imagesContainer.appendChild(item);
+        });
+
+        if (status) {
+          status.textContent = `Loaded ${pokemonList.length} Pokemon images.`;
+        }
+      } catch (error) {
+        if (status) {
+          status.textContent = "Unable to load Pokemon images right now.";
+        }
+      }
+    });
+  </script>
+  <style>
+    .columns {
+      width: min(1000px, 100%);
+      margin: 0 auto;
+      columns: 3 300px;
+      column-gap: 1em;
+      list-style: none;
+      padding: 0;
+    }
+    .columns li {
+      break-inside: avoid;
+      margin-bottom: 1em;
+    }
+    .columns img {
+      width: 100%;
+      display: block;
+      margin-bottom: 1em;
+    }
+    .status {
+      text-align: center;
+      margin-bottom: 1em;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Responsive columns</h1>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <ul class="columns" id="images" aria-label="Pokemon images"></ul>
+  </main>
+</body>
+
+</html>

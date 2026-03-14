@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Accordion</title>
+  <style>
+     .container {
+      width: 300px;
+      border: 1px solid #ccc;
+      padding: 1em;
+      transition: 150ms ease-in-out;
+      display: grid;
+      grid-template-rows: 1.5em 0fr;
+    }
+    .summary {
+      all: unset;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+    .open {
+      grid-template-rows: 1.5em 1fr;
+    }
+    .hidden {
+      overflow: hidden;
+    } 
+
+  </style>
+</head>
+
+<body>
+    <h1>Accessible Accordion using grid-template and transition</h1>
+  <div class="container">
+    <button class="summary" id="accordion-toggle" type="button" aria-expanded="false" aria-controls="accordion-panel">
+      Hello World
+    </button>
+      <div class="hidden" id="accordion-panel" role="region" aria-labelledby="accordion-toggle" hidden>
+        <p>Lorem ipsum sit amet ldkjf klsj flksdj fkl jsdklfj skd jfksdj fks dfk jskd fjks jfkslj fks jdkfj sdkf js</p>
+      </div>
+    </div>
+</body>
+<script>
+  const container = document.querySelector(".container");
+  const toggle = document.getElementById("accordion-toggle");
+  const panel = document.getElementById("accordion-panel");
+
+  toggle.addEventListener("click", () => {
+    const isOpen = container.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    panel.hidden = !isOpen;
+  });
+</script>
+
+</html>

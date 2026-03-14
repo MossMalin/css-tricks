@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absolute Centering Demo</title>
+    <style>
+      .container {
+        position: relative;
+        height: 100vh;;
+        background-color: #f0f0f0;
+      }
+      .centered {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        height: 500px;
+        width: 500px;
+        padding: 2em;
+        background-color: #fff;
+        border-radius: .5em;
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-wrap: balance;
+
+        p  {
+          align-items: center;
+          margin-top: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="centered" role="region" aria-label="Centered content example">
+        <h1>Absolute Centering</h1>
+        <p>This content is centered both vertically and horizontally in an absolute positioned div.</p>
+      
+        <p>Using "text-wrap: balance" to evenly distribute text across multiple lines.</p>
+      </div>
+    </main>
+  </body>
+</html>
